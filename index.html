@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Английский за месяц — FBO Almaty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060B18;--blue:#2979FF;--blue2:#00B4FF;--cyan:#00E5FF;
+  --glass:rgba(255,255,255,0.04);--glass-b:rgba(255,255,255,0.08);
+  --t1:#FFFFFF;--t2:rgba(255,255,255,0.6);--t3:rgba(255,255,255,0.3);
+  --card:rgba(255,255,255,0.05);--card-h:rgba(255,255,255,0.09);
+  --r:20px;--r-sm:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ORBS */
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.14}
+.o1{width:640px;height:640px;background:radial-gradient(circle,#2979FF,transparent 70%);top:-200px;left:-120px;animation:f1 22s ease-in-out infinite}
+.o2{width:500px;height:500px;background:radial-gradient(circle,#00E5FF,transparent 70%);top:35%;right:-150px;animation:f2 28s ease-in-out infinite}
+.o3{width:420px;height:420px;background:radial-gradient(circle,#7B2FFF,transparent 70%);bottom:5%;left:15%;animation:f3 32s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,80px)}}
+@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,50px)}}
+@keyframes f3{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-60px)}}
+
+/* HERO */
+#hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(41,121,255,.15);border:1px solid rgba(41,121,255,.3);border-radius:100px;padding:8px 18px;font-size:13px;font-weight:500;color:#7EB6FF;margin-bottom:28px;backdrop-filter:blur(10px);animation:fup .8s ease both}
+.bdot{width:6px;height:6px;background:#00E5FF;border-radius:50%;animation:bpulse 2s ease-in-out infinite}
+@keyframes bpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+h1{font-family:'Manrope',sans-serif;font-size:clamp(36px,9vw,58px);font-weight:800;line-height:1.08;letter-spacing:-1.5px;margin-bottom:20px;animation:fup .8s .1s ease both}
+.gt{background:linear-gradient(135deg,#fff 0%,#7EB6FF 45%,#00E5FF 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsub{font-size:17px;color:var(--t2);line-height:1.65;max-width:340px;margin:0 auto 36px;animation:fup .8s .2s ease both}
+.hstats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;animation:fup .8s .3s ease both}
+.hstat{background:var(--glass);border:1px solid var(--glass-b);border-radius:100px;padding:10px 16px;font-size:13px;font-weight:500;backdrop-filter:blur(10px);display:flex;align-items:center;gap:6px;color:var(--t2)}
+.btnp{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#2979FF,#00B4FF);color:#fff;border:none;border-radius:100px;padding:18px 42px;font-size:17px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;box-shadow:0 8px 32px rgba(41,121,255,.4);animation:fup .8s .4s ease both;text-decoration:none}
+.btnp:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(41,121,255,.55)}
+.btnp:active{transform:translateY(0)}
+.arr{transition:transform .3s}
+.btnp:hover .arr{transform:translateX(5px)}
+
+/* HERO SOCIAL PROOF */
+.hproof{display:flex;align-items:center;gap:10px;margin-top:28px;animation:fup .8s .5s ease both;justify-content:center}
+.havatars{display:flex}
+.hav{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);background:linear-gradient(135deg,#2979FF,#00E5FF);margin-left:-8px;font-size:13px;display:flex;align-items:center;justify-content:center}
+.hav:first-child{margin-left:0}
+.hptext{font-size:13px;color:var(--t2)}
+.hptext strong{color:var(--t1)}
+
+@keyframes fup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* FUNNEL */
+#funnel{display:none;position:relative;z-index:1;min-height:100vh;padding:20px}
+#funnel.active{display:block}
+.fwrap{max-width:480px;margin:0 auto;padding:16px 0 80px}
+
+/* PROGRESS */
+.phead{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.bbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--glass-b);background:var(--glass);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--t1);flex-shrink:0;transition:all .2s}
+.bbtn:hover{background:rgba(255,255,255,.1)}
+.pwrap{flex:1}
+.plabel{font-size:11px;color:var(--t3);font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.ptrack{height:4px;background:rgba(255,255,255,.07);border-radius:100px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,#2979FF,#00E5FF);border-radius:100px;transition:width .55s cubic-bezier(.4,0,.2,1)}
+
+/* STEPS */
+.step{display:none;animation:sin .4s cubic-bezier(.4,0,.2,1) both}
+.step.active{display:block}
+@keyframes sin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.eyebrow{font-size:11px;font-weight:700;color:#00B4FF;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px}
+.stitle{font-family:'Manrope',sans-serif;font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.18;letter-spacing:-.5px;margin-bottom:8px}
+.sdesc{font-size:15px;color:var(--t2);line-height:1.65;margin-bottom:26px}
+
+/* CHOICES */
+.choices{display:flex;flex-direction:column;gap:11px;margin-bottom:24px}
+.cc{background:var(--card);border:1.5px solid var(--glass-b);border-radius:var(--r);padding:17px 18px;cursor:pointer;transition:all .25s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:14px;backdrop-filter:blur(12px);position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.cc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(41,121,255,.1),rgba(0,229,255,.04));opacity:0;transition:opacity .25s}
+.cc:hover{border-color:rgba(41,121,255,.4);transform:translateY(-1px)}
+.cc:hover::before{opacity:1}
+.cc.sel{border-color:#2979FF;background:rgba(41,121,255,.1)}
+.cc.sel::before{opacity:1}
+.ci{font-size:28px;flex-shrink:0;line-height:1}
+.ct{flex:1}
+.ctitle{font-size:15px;font-weight:600;margin-bottom:2px}
+.csub{font-size:13px;color:var(--t3)}
+.chk{width:22px;height:22px;border-radius:50%;border:2px solid var(--glass-b);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;position:relative}
+.cc.sel .chk{background:#2979FF;border-color:#2979FF}
+.chk::after{content:'✓';position:absolute;opacity:0;color:#fff;font-size:12px;font-weight:700;transition:opacity .15s}
+.cc.sel .chk::after{opacity:1}
+
+/* NEXT BTN */
+.bnext{width:100%;background:linear-gradient(135deg,#2979FF,#00B4FF);color:#fff;border:none;border-radius:var(--r);padding:18px;font-size:17px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;box-shadow:0 8px 24px rgba(41,121,255,.3);display:flex;align-items:center;justify-content:center;gap:8px}
+.bnext:hover{box-shadow:0 14px 32px rgba(41,121,255,.45);transform:translateY(-1px)}
+.bnext:active{transform:translateY(0)}
+.bnext:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* QUIZ */
+.qnum{font-size:11px;color:#00B4FF;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.qtext{font-size:21px;font-weight:700;line-height:1.4;margin-bottom:20px}
+.qblank{display:inline-block;min-width:70px;text-align:center;border-bottom:2.5px solid #00E5FF;color:#00E5FF;padding:0 6px}
+.qopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.qopt{background:var(--card);border:1.5px solid var(--glass-b);border-radius:var(--r-sm);padding:16px 10px;text-align:center;cursor:pointer;font-size:17px;font-weight:600;font-family:'Inter',sans-serif;color:#fff;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.qopt:hover:not(:disabled){border-color:rgba(41,121,255,.5);background:var(--card-h)}
+.qopt.correct{border-color:#34C759;background:rgba(52,199,89,.15);color:#34C759}
+.qopt.wrong{border-color:#FF3B30;background:rgba(255,59,48,.15);color:#FF453A}
+.qfb{font-size:14px;line-height:1.5;padding:12px 16px;border-radius:var(--r-sm);margin-bottom:16px;display:none;animation:fup .3s ease both}
+.qfb.ok{background:rgba(52,199,89,.1);border:1px solid rgba(52,199,89,.2);color:#34C759}
+.qfb.er{background:rgba(255,59,48,.1);border:1px solid rgba(255,59,48,.2);color:#FF6B6B}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.qdots{display:flex;gap:7px}
+.qdot{width:9px;height:9px;border-radius:50%;background:var(--glass-b);transition:all .3s}
+.qdot.cur{background:rgba(41,121,255,.6);transform:scale(1.2)}
+.qdot.ok{background:#34C759}
+.qdot.er{background:#FF3B30}
+.qnbtn{background:linear-gradient(135deg,#2979FF,#00B4FF);color:#fff;border:none;border-radius:100px;padding:14px 28px;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(41,121,255,.3)}
+.qnbtn:disabled{opacity:.35;cursor:not-allowed}
+.qnbtn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(41,121,255,.4)}
+
+/* SCORE */
+.scdisplay{text-align:center;padding:28px 24px;background:var(--card);border:1px solid var(--glass-b);border-radius:var(--r);backdrop-filter:blur(20px);margin-bottom:24px}
+.sccircle{width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 40px rgba(41,121,255,.4)}
+.scnum{font-size:38px;font-weight:900;line-height:1;color:#fff}
+.scof{font-size:12px;opacity:.8;color:#fff}
+.sclabel{font-size:22px;font-weight:700;margin-bottom:8px}
+.sccmt{font-size:14px;color:var(--t2);line-height:1.6}
+
+/* METHOD CARDS */
+.mcards{display:flex;flex-direction:column;gap:11px;margin-bottom:24px}
+.mcard{background:var(--card);border:1px solid var(--glass-b);border-radius:var(--r);padding:18px;backdrop-filter:blur(12px);display:flex;gap:14px;align-items:flex-start}
+.micon{font-size:30px;flex-shrink:0;margin-top:2px}
+.mname{font-size:14px;font-weight:700;margin-bottom:4px}
+.mdesc{font-size:13px;color:var(--t2);line-height:1.55}
+
+/* DETAIL CARDS */
+.dcards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px}
+.dcard{background:var(--card);border:1px solid var(--glass-b);border-radius:var(--r);padding:20px 14px;backdrop-filter:blur(12px);text-align:center}
+.dcard.full{grid-column:1/-1}
+.dci{font-size:26px;margin-bottom:8px}
+.dcl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;font-weight:600;margin-bottom:4px}
+.dcv{font-size:17px;font-weight:700}
+.dcs{font-size:12px;color:var(--t2);margin-top:3px}
+
+/* WEEKS */
+.weeks{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.witem{background:var(--card);border:1px solid var(--glass-b);border-radius:var(--r-sm);padding:15px 16px;display:flex;align-items:center;gap:14px;backdrop-filter:blur(10px)}
+.wnum{width:36px;height:36px;background:linear-gradient(135deg,#2979FF,#00B4FF);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.wtitle{font-size:14px;font-weight:600;margin-bottom:2px}
+.wdesc{font-size:12px;color:var(--t2)}
+
+/* FORM */
+.fg{margin-bottom:14px}
+.flabel{font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;display:block}
+.finput{width:100%;background:var(--card);border:1.5px solid var(--glass-b);border-radius:var(--r-sm);padding:16px 18px;font-size:16px;font-family:'Inter',sans-serif;color:#fff;transition:all .2s;outline:none;backdrop-filter:blur(10px);-webkit-appearance:none}
+.finput::placeholder{color:var(--t3)}
+.finput:focus{border-color:#2979FF;box-shadow:0 0 0 4px rgba(41,121,255,.12)}
+.wabtn{width:100%;background:linear-gradient(135deg,#25D366,#1DA851);color:#fff;border:none;border-radius:var(--r);padding:20px;font-size:17px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;box-shadow:0 8px 28px rgba(37,211,102,.35);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.wabtn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(37,211,102,.5)}
+.wabtn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.fnote{text-align:center;font-size:12px;color:var(--t3);margin-top:14px;line-height:1.5}
+
+/* SUCCESS */
+#success{display:none;position:relative;z-index:1;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+#success.active{display:flex}
+.sicon{font-size:88px;margin-bottom:24px;animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.stitle2{font-family:'Manrope',sans-serif;font-size:32px;font-weight:800;margin-bottom:12px}
+.stext{font-size:17px;color:var(--t2);line-height:1.7}
+
+/* SECTION HEADING */
+.sh{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;margin-top:4px}
+
+@media(max-width:360px){
+  .qopts{grid-template-columns:1fr 1fr}
+  .dcards{grid-template-columns:1fr}
+  .dcard.full{grid-column:1}
+}
+</style>
+</head>
+<body>
+
+<div class="orbs">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="badge"><div class="bdot"></div>FBO Airport · Алан</div>
+
+  <h1>
+    <span class="gt">Заговори на английском</span><br>
+    уже через месяц
+  </h1>
+
+  <p class="hsub">Интенсивный курс для сотрудников FBO.<br>С нуля до уверенного A2 — за 15 занятий.</p>
+
+  <div class="hstats">
+    <div class="hstat">🏢 <span>Конференц-рум, 2 этаж</span></div>
+    <div class="hstat">⏰ <span>18:00 – 19:30</span></div>
+    <div class="hstat">📅 <span>15 уроков · 1 месяц</span></div>
+  </div>
+
+  <button class="btnp" onclick="startFunnel()">
+    Пройти отбор <span class="arr">→</span>
+  </button>
+
+  <div class="hproof">
+    <div class="havatars">
+      <div class="hav">👤</div>
+      <div class="hav">👤</div>
+      <div class="hav">👤</div>
+    </div>
+    <p class="hptext">Уже <strong>8 коллег</strong> в очереди · Мест осталось мало</p>
+  </div>
+</section>
+
+<!-- ═══ FUNNEL ═══ -->
+<section id="funnel">
+  <div class="fwrap">
+
+    <!-- Progress -->
+    <div class="phead">
+      <button class="bbtn" id="backBtn" onclick="goBack()">←</button>
+      <div class="pwrap">
+        <div class="plabel" id="plabel">Шаг 1 из 7</div>
+        <div class="ptrack"><div class="pfill" id="pfill" style="width:14%"></div></div>
+      </div>
+    </div>
+
+    <!-- ── STEP 1: Motivation ── -->
+    <div class="step active" id="step1">
+      <div class="eyebrow">Шаг 1 — Цель</div>
+      <h2 class="stitle">Зачем тебе английский?</h2>
+      <p class="sdesc">Выбери главную причину — это помогает подобрать нужный фокус.</p>
+      <div class="choices">
+        <div class="cc" onclick="pick(this,'motivation','Карьера')">
+          <div class="ci">📈</div>
+          <div class="ct"><div class="ctitle">Карьера</div><div class="csub">Хочу расти в должности и зарплате</div></div>
+          <div class="chk"></div>
+        </div>
+        <div class="cc" onclick="pick(this,'motivation','Путешествия')">
+          <div class="ci">✈️</div>
+          <div class="ct"><div class="ctitle">Путешествия</div><div class="csub">Свободно общаться за рубежом</div></div>
+          <div class="chk"></div>
+        </div>
+        <div class="cc" onclick="pick(this,'motivation','Клиенты')">
+          <div class="ci">🤝</div>
+          <div class="ct"><div class="ctitle">Работа с клиентами</div><div class="csub">Общаться с иностранными гостями в FBO</div></div>
+          <div class="chk"></div>
+        </div>
+      </div>
+      <button class="bnext" id="n1" onclick="nextStep()" disabled>Продолжить →</button>
+    </div>
+
+    <!-- ── STEP 2: Level ── -->
+    <div class="step" id="step2">
+      <div class="eyebrow">Шаг 2 — Уровень</div>
+      <h2 class="stitle">Как ты оцениваешь свой английский?</h2>
+      <p class="sdesc">Будь честен — это только для твоей пользы.</p>
+      <div class="choices">
+        <div class="cc" onclick="pick(this,'level','Полный ноль')">
+          <div class="ci">🌱</div>
+          <div class="ct"><div class="ctitle">Полный ноль</div><div class="csub">Не знаю почти ничего</div></div>
+          <div class="chk"></div>
+        </div>
+        <div class="cc" onclick="pick(this,'level','Знаю алфавит')">
+          <div class="ci">📖</div>
+          <div class="ct"><div class="ctitle">Знаю алфавит и слова</div><div class="csub">Могу прочитать, но не понимаю смысл</div></div>
+          <div class="chk"></div>
+        </div>
+        <div class="cc" onclick="pick(this,'level','Базовый A1')">
+          <div class="ci">💬</div>
+          <div class="ct"><div class="ctitle">Базовый (A1)</div><div class="csub">Знаю несколько фраз и правил</div></div>
+          <div class="chk"></div>
+        </div>
+        <div class="cc" onclick="pick(this,'level','Средний A1–A2')">
+          <div class="ci">🗣️</div>
+          <div class="ct"><div class="ctitle">Средний (A1–A2)</div><div class="csub">Могу объяснить простые вещи</div></div>
+          <div class="chk"></div>
+        </div>
+      </div>
+      <button class="bnext" id="n2" onclick="nextStep()" disabled>Продолжить →</button>
+    </div>
+
+    <!-- ── STEP 3: Time ── -->
+    <div class="step" id="step3">
+      <div class="eyebrow">Шаг 3 — Готовность</div>
+      <h2 class="stitle">Сколько времени готов уделять?</h2>
+      <p class="sdesc">Помимо уроков — небольшая самостоятельная работа даёт результат быстрее.</p>
+      <div class="choices">
+        <div class="cc" onclick="pick(this,'time','Минимум — 10 мин/день')">
+          <div class="ci">⚡</div>
+          <div class="ct"><div class="ctitle">Минимум</div><div class="csub">~10 мин в день на повторение</div></div>
+          <div class="chk"></div>
+        </div>
+        <div class="cc" onclick="pick(this,'time','Средне — 20 мин/день')">
+          <div class="ci">🔥</div>
+          <div class="ct"><div class="ctitle">Средне</div><div class="csub">15–20 мин в день + аудио</div></div>
+          <div class="chk"></div>
+        </div>
+        <div class="cc" onclick="pick(this,'time','Максимум — 30+ мин/день')">
+          <div class="ci">🚀</div>
+          <div class="ct"><div class="ctitle">Максимум</div><div class="csub">30+ мин, хочу результат быстро</div></div>
+          <div class="chk"></div>
+        </div>
+      </div>
+      <button class="bnext" id="n3" onclick="nextStep()" disabled>Продолжить →</button>
+    </div>
+
+    <!-- ── STEP 4: Quiz ── -->
+    <div class="step" id="step4">
+      <div class="eyebrow">Шаг 4 — Мини-тест</div>
+      <h2 class="stitle">Проверим уровень вместе</h2>
+      <p class="sdesc">5 быстрых вопросов. Не гугли — это только для тебя.</p>
+      <div id="qbox"></div>
+      <div class="qnav">
+        <div class="qdots" id="qdots"></div>
+        <button class="qnbtn" id="qnext" onclick="nextQ()" disabled>Далее →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 5: Results ── -->
+    <div class="step" id="step5">
+      <div class="eyebrow">Шаг 5 — Результат</div>
+      <h2 class="stitle">Твой профиль готов</h2>
+      <div id="scoreBox"></div>
+      <p class="sh" style="margin-top:20px">Наша методология</p>
+      <div class="mcards">
+        <div class="mcard">
+          <div class="micon">🧠</div>
+          <div><div class="mname">Метод Крашена</div><div class="mdesc">«Понятный ввод» — мозг усваивает язык через смысл, а не зубрёжку. Говорим по-английски с первого урока.</div></div>
+        </div>
+        <div class="mcard">
+          <div class="micon">🔄</div>
+          <div><div class="mname">Интервальные повторения (Эббингауз)</div><div class="mdesc">Слова повторяются в нужный момент — до 95% удержания за месяц вместо обычных 20%.</div></div>
+        </div>
+        <div class="mcard">
+          <div class="micon">🎓</div>
+          <div><div class="mname">Программа Кембриджа A1→A2</div><div class="mdesc">Чёткий трек из 15 занятий по сертифицированной системе. Каждый урок — шаг к реальному общению.</div></div>
+        </div>
+      </div>
+      <button class="bnext" onclick="nextStep()">Детали курса →</button>
+    </div>
+
+    <!-- ── STEP 6: Course ── -->
+    <div class="step" id="step6">
+      <div class="eyebrow">Шаг 6 — Курс</div>
+      <h2 class="stitle">Как всё устроено</h2>
+      <div class="dcards">
+        <div class="dcard"><div class="dci">📍</div><div class="dcl">Место</div><div class="dcv">FBO, 2 этаж</div><div class="dcs">Конференц-рум<br>Аэропорт Алматы</div></div>
+        <div class="dcard"><div class="dci">⏰</div><div class="dcl">Время</div><div class="dcv">18:00 – 19:30</div><div class="dcs">Перед ночной сменой<br>или на 2-й выходной</div></div>
+        <div class="dcard full"><div class="dci">📚</div><div class="dcl">Формат</div><div class="dcv">15 уроков · 1 месяц</div><div class="dcs">A1 → A2 · Группа до 8 человек · Алан — ваш преподаватель</div></div>
+      </div>
+      <p class="sh">План на 4 недели</p>
+      <div class="weeks">
+        <div class="witem"><div class="wnum">1</div><div><div class="wtitle">Выживание</div><div class="wdesc">Приветствие, числа, время, базовые фразы</div></div></div>
+        <div class="witem"><div class="wnum">2</div><div><div class="wtitle">Работа и место</div><div class="wdesc">Должности, аэропорт, авиация, описание места</div></div></div>
+        <div class="witem"><div class="wnum">3</div><div><div class="wtitle">Общение с клиентами</div><div class="wdesc">Диалоги, просьбы, вежливые вопросы, сервис</div></div></div>
+        <div class="witem"><div class="wnum">4</div><div><div class="wtitle">Реальный английский</div><div class="wdesc">Ролевые игры, разговорная практика, выпускной тест</div></div></div>
+      </div>
+      <button class="bnext" onclick="nextStep()">Записаться на курс →</button>
+    </div>
+
+    <!-- ── STEP 7: Form ── -->
+    <div class="step" id="step7">
+      <div class="eyebrow">Шаг 7 — Запись</div>
+      <h2 class="stitle">Последний шаг</h2>
+      <p class="sdesc">Заполни форму — Алан напишет тебе в WhatsApp и подтвердит место в группе.</p>
+      <div class="fg">
+        <label class="flabel">Твоё имя</label>
+        <input class="finput" id="iname" type="text" placeholder="Например: Асель" oninput="chkForm()" autocomplete="given-name">
+      </div>
+      <div class="fg">
+        <label class="flabel">Должность</label>
+        <input class="finput" id="ipos" type="text" placeholder="Например: Диспетчер" oninput="chkForm()">
+      </div>
+      <div class="fg">
+        <label class="flabel">Номер WhatsApp</label>
+        <input class="finput" id="iphone" type="tel" placeholder="+7 700 000 0000" oninput="chkForm()" autocomplete="tel">
+      </div>
+      <button class="wabtn" id="wabtn" onclick="submit()" disabled>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Записаться через WhatsApp
+      </button>
+      <p class="fnote">Нажимая кнопку, ты открываешь чат с Аланом.<br>Место подтверждается после ответа.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SUCCESS ═══ -->
+<section id="success">
+  <div class="sicon">🎉</div>
+  <h2 class="stitle2">Ты в списке!</h2>
+  <p class="stext">WhatsApp чат с Аланом открылся.<br>Он подтвердит твоё место в ближайшее время.<br><br><strong>До встречи в FBO! 🚀</strong></p>
+</section>
+
+<script>
+// ── STATE ──
+const S = {motivation:null,level:null,time:null,quizScore:0,quizAnswers:[],name:'',pos:'',phone:''};
+let cur = 1;
+let qIdx = 0;
+let qDone = false;
+
+// ── QUIZ DATA ──
+const Q = [
+  {q:'I ___ a student.',opts:['am','is','are'],ans:0,tip:'«I» всегда + «am». → I am a student.'},
+  {q:'She ___ to work every day.',opts:['go','goes','going'],ans:1,tip:'С she/he/it в Present Simple → -s/-es. → She goes.'},
+  {q:'How many days ___ in a week?',opts:['is','are','am'],ans:1,tip:'Days — множественное число → are. → There are 7 days.'},
+  {q:'They ___ to Almaty last year.',opts:['go','goes','went'],ans:2,tip:'«Last year» — прошедшее время. go → went.'},
+  {q:'___ you speak English?',opts:['Does','Do','Are'],ans:1,tip:'Вопрос с «you» → Do. → Do you speak English?'}
+];
+
+// ── FUNNEL START ──
+function startFunnel(){
+  document.getElementById('hero').style.display='none';
+  const f=document.getElementById('funnel');
+  f.style.display='block';
+  f.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderDots();
+  renderQ();
+}
+
+function goBack(){
+  if(cur===1){
+    document.getElementById('funnel').style.display='none';
+    document.getElementById('funnel').classList.remove('active');
+    document.getElementById('hero').style.display='flex';
+    return;
+  }
+  showStep(cur-1);
+}
+
+function nextStep(){
+  if(cur<7) showStep(cur+1);
+}
+
+function showStep(n){
+  document.getElementById('step'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('step'+cur).classList.add('active');
+  updateProg();
+  if(cur===4){qIdx=0;qDone=false;S.quizAnswers=[];S.quizScore=0;renderQ();renderDots();}
+  if(cur===5) renderScore();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateProg(){
+  document.getElementById('pfill').style.width=Math.round(cur/7*100)+'%';
+  document.getElementById('plabel').textContent='Шаг '+cur+' из 7';
+}
+
+// ── CHOICE PICKER ──
+function pick(el,key,val){
+  el.parentNode.querySelectorAll('.cc').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  S[key]=val;
+  const nb=document.getElementById('n'+cur);
+  if(nb) nb.disabled=false;
+}
+
+// ── QUIZ ──
+function renderQ(){
+  const q=Q[qIdx];
+  const disp=q.q.replace('___','<span class="qblank">___</span>');
+  document.getElementById('qbox').innerHTML=`
+    <div style="margin-bottom:20px">
+      <div class="qnum">Вопрос ${qIdx+1} из ${Q.length}</div>
+      <div class="qtext">${disp}</div>
+    </div>
+    <div class="qopts">
+      ${q.opts.map((o,i)=>`<button class="qopt" onclick="ansQ(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="qfb" id="qfb"></div>
+  `;
+  document.getElementById('qnext').disabled=true;
+  qDone=false;
+}
+
+function ansQ(i){
+  if(qDone)return;
+  qDone=true;
+  const q=Q[qIdx];
+  const opts=document.querySelectorAll('.qopt');
+  opts.forEach(o=>o.disabled=true);
+  const ok=i===q.ans;
+  if(ok)S.quizScore++;
+  opts[i].classList.add(ok?'correct':'wrong');
+  if(!ok)opts[q.ans].classList.add('correct');
+  const fb=document.getElementById('qfb');
+  fb.className='qfb '+(ok?'ok':'er');
+  fb.style.display='block';
+  fb.textContent=(ok?'✓ Верно! ':'✗ Не совсем. ')+q.tip;
+  S.quizAnswers.push({q:qIdx,a:i,ok});
+  renderDots();
+  document.getElementById('qnext').disabled=false;
+}
+
+function nextQ(){
+  if(!qDone)return;
+  qIdx++;
+  if(qIdx>=Q.length){nextStep();return;}
+  renderQ();
+  renderDots();
+}
+
+function renderDots(){
+  document.getElementById('qdots').innerHTML=Q.map((_,i)=>{
+    let c='qdot';
+    if(i<S.quizAnswers.length) c+=' '+(S.quizAnswers[i].ok?'ok':'er');
+    else if(i===qIdx) c+=' cur';
+    return `<div class="${c}"></div>`;
+  }).join('');
+}
+
+// ── SCORE ──
+function renderScore(){
+  const sc=S.quizScore;
+  const labels=['Нужна база 📝','Хороший старт 👍','Неплохо! 💪','Молодец! ⭐','Отлично! 🏆','Превосходно! 🚀'];
+  const comments=[
+    'Отличный момент для старта. Мы начнём с самого нуля — ничего сложного.',
+    'Уже что-то есть! За месяц ты значительно продвинешься.',
+    'Хороший потенциал. Курс даст тебе чёткую систему.',
+    'Уже есть база. Курс переведёт тебя на уверенный A2.',
+    'Сильный результат! Ты быстро достигнешь A2.',
+    'Отличная база! Ты будешь опережать группу.'
+  ];
+  const colors=['#FF9500','#FF9500','#2979FF','#2979FF','#34C759','#34C759'];
+  const c=colors[sc];
+  document.getElementById('scoreBox').innerHTML=`
+    <div class="scdisplay">
+      <div class="sccircle" style="background:linear-gradient(135deg,${c},${c}99)">
+        <span class="scnum">${sc}</span>
+        <span class="scof">из 5</span>
+      </div>
+      <div class="sclabel">${labels[sc]}</div>
+      <div class="sccmt">${comments[sc]}</div>
+    </div>
+  `;
+}
+
+// ── FORM ──
+function chkForm(){
+  S.name=document.getElementById('iname').value.trim();
+  S.pos=document.getElementById('ipos').value.trim();
+  S.phone=document.getElementById('iphone').value.trim();
+  document.getElementById('wabtn').disabled=!(S.name.length>1&&S.pos.length>1&&S.phone.length>6);
+}
+
+function submit(){
+  const text=`Привет, я ${S.name}, хочу на курс. Мой уровень: ${S.level||'не указан'}, результат теста: ${S.quizScore}/5`;
+  const url='https://wa.me/77789220551?text='+encodeURIComponent(text);
+  window.open(url,'_blank');
+  document.getElementById('funnel').style.display='none';
+  const s=document.getElementById('success');
+  s.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
